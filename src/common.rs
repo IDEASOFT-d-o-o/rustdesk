@@ -2506,6 +2506,32 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+/// PosBoss podrška (fork IDEASOFT d.o.o.): uvijek naš server i ključ, prihvaćanje veze klikom,
+/// skrivene postavke servera (klijent ne može prebaciti na javni server) i bez provjere novih
+/// verzija službenog RustDeska. Poziva se pri pokretanju, nakon load_custom_client.
+pub fn apply_posboss_settings() {
+    {
+        let mut o = config::OVERWRITE_SETTINGS.write().unwrap();
+        o.insert("custom-rendezvous-server".to_owned(), config::RENDEZVOUS_SERVERS[0].to_owned());
+        o.insert("key".to_owned(), config::RS_PUB_KEY.to_owned());
+        o.insert("relay-server".to_owned(), String::new());
+        o.insert("api-server".to_owned(), String::new());
+    }
+    config::DEFAULT_SETTINGS
+        .write()
+        .unwrap()
+        .insert("approve-mode".to_owned(), "click".to_owned());
+    {
+        let mut l = config::DEFAULT_LOCAL_SETTINGS.write().unwrap();
+        l.insert("enable-check-update".to_owned(), "N".to_owned());
+        l.insert("allow-auto-update".to_owned(), "N".to_owned());
+    }
+    config::BUILTIN_SETTINGS
+        .write()
+        .unwrap()
+        .insert("hide-server-settings".to_owned(), "Y".to_owned());
+}
+
 pub fn load_custom_client() {
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {

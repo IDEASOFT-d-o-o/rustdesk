@@ -99,7 +99,8 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.carriez.flutter_hbb"
+        // PosBoss podrška: vlastiti paket, ne sudara se sa službenim RustDeskom (namespace/Kotlin paketi ostaju)
+        applicationId "hr.posboss.podrska"
         minSdkVersion 22
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
